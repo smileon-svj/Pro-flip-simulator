@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Coin Flip Simulator</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.card{
+    background:#111827;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    width:320px;
+    box-shadow:0 0 25px rgba(0,0,0,0.4);
+}
+
+.coin{
+    width:150px;
+    height:150px;
+    margin:20px auto;
+    border-radius:50%;
+    background:gold;
+    color:black;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    font-weight:bold;
+    transition:transform 1s;
+}
+
+.flip{
+    transform:rotateY(1800deg);
+}
+
+button{
+    background:#3b82f6;
+    color:white;
+    border:none;
+    padding:12px 24px;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2563eb;
+}
+
+.stats{
+    margin-top:20px;
+    display:flex;
+    justify-content:space-around;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Coin Flip Pro</h1>
+
+    <div id="coin" class="coin">?</div>
+
+    <button onclick="flipCoin()">Flip Coin</button>
+
+    <h2 id="result">Ready</h2>
+
+    <div class="stats">
+        <div>
+            <strong id="heads">0</strong>
+            <p>Heads</p>
+        </div>
+        <div>
+            <strong id="tails">0</strong>
+            <p>Tails</p>
+        </div>
+    </div>
+</div>
+
+<script>
+let heads = 0;
+let tails = 0;
+
+function flipCoin(){
+    const coin = document.getElementById("coin");
+    coin.classList.add("flip");
+
+    setTimeout(() => {
+        const result = Math.random() < 0.5 ? "Heads" : "Tails";
+
+        coin.textContent = result === "Heads" ? "H" : "T";
+        document.getElementById("result").textContent = result;
+
+        if(result === "Heads"){
+            heads++;
+            document.getElementById("heads").textContent = heads;
+        }else{
+            tails++;
+            document.getElementById("tails").textContent = tails;
+        }
+
+        coin.classList.remove("flip");
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
